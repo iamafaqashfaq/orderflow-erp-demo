@@ -12,7 +12,7 @@ A focused manufacturing-order workflow demo: follow an order from draft to shipm
 - Relational SQLite persistence with an accessible local development workflow.
 - Flutter/Dart web app, API and domain tests, and a verification workflow in GitHub Actions.
 
-See [architecture and lifecycle diagrams](docs/architecture.md) and the [verification log](docs/verification.md) for actual test results and environment limitations.
+See [architecture and lifecycle diagrams](docs/architecture.md) and the [verification log](docs/verification.md) for actual test results and environment limitations. Latest private [GitHub Actions verification](https://github.com/iamafaqashfaq/orderflow-erp-demo/actions/runs/52018816165) passed all three jobs: **16 backend tests, 7 Flutter tests, Flutter web compilation and HTML preview smoke checks** (tested code commit `ca0885b`).
 
 ## Requirements
 
