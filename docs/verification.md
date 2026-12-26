@@ -1,6 +1,6 @@
 # Verification log
 
-The implementation is local/private. No repository was created, no project published, and no live ERP data was accessed. Test results are for the synthetic project only.
+The implementation is an original synthetic demo staged in a private GitHub repository. No public release was made, and no live ERP data was accessed. Test results are for the synthetic project only.
 
 ## Completed checks
 
@@ -21,3 +21,9 @@ Direct Dart analyzer successfully checked the final frontend code with **zero er
 The original Dart `OrderApi` client passed a standalone real HTTP integration run with the compiled ASP.NET Core/SQLite backend and a fresh disposable database: 12 total orders, 2 drafts, order 4 detail Draft/version 1, successful transition Confirmed/version 2 and timeline, and stale-version 409. The reproducible smoke script is included in `frontend/tool/api_smoke.dart`; see the frontend README.
 
 The normal `flutter test` wrapper stalled before test execution and was stopped. A separate bounded Flutter test invocation reached a 90-second timeout (exit 124), reporting “Failed to update packages.” The subsequent build command did not run. The six Flutter tests are authored but the widget test suite, production web compilation and rendering of the compiled UI are **not yet verified**. Run the README commands in an SDK environment with working Flutter startup. The independent HTML screenshot is not a rendering of the Flutter build.
+
+## GitHub Actions verification
+
+Manual **Verify demo #1** (private repository, commit `4a040d6`) successfully restored the pinned Flutter SDK and packages and completed static analysis. The API job passed 16 tests, the HTML-preview job passed its smoke checks, and four Dart API/model tests passed. Both widget tests detected the same horizontal overflow in the sidebar logo; web compilation was therefore skipped. The logo and compact header have been adjusted to constrain and scale the brand text; a second bounded, manually requested run will verify the fix.
+
+Local Dart analysis after the logo fix and new 390px viewport regression test completed with zero errors and zero warnings; five informational diagnostics remain (Material compatibility imports and CLI smoke-script style notices).

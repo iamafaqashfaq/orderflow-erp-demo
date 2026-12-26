@@ -607,13 +607,20 @@ class _Logo extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            'OrderFlow',
-            style: TextStyle(
-              color: light ? Colors.white : ink,
-              fontSize: 21,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'OrderFlow',
+                maxLines: 1,
+                style: TextStyle(
+                  color: light ? Colors.white : ink,
+                  fontSize: 21,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                ),
+              ),
             ),
           ),
         ],
@@ -630,14 +637,20 @@ class _Header extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
         child: Row(
           children: [
-            if (compact)
-              const _Logo()
-            else
-              const Text(
-                'Operations overview',
-                style: TextStyle(fontWeight: FontWeight.w700, color: muted),
-              ),
-            const Spacer(),
+            Expanded(
+              child: compact
+                  ? const Align(
+                      alignment: Alignment.centerLeft,
+                      child: _Logo(),
+                    )
+                  : const Text(
+                      'Operations overview',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          TextStyle(fontWeight: FontWeight.w700, color: muted),
+                    ),
+            ),
             IconButton(
               onPressed: onRefresh,
               icon: const Icon(Icons.refresh),

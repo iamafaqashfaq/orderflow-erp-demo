@@ -99,4 +99,30 @@ void main() {
       expect(find.text('Move to Ready to ship'), findsOneWidget);
     },
   );
+  testWidgets(
+      'compact header keeps the complete brand within its available width', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final api = OrderApi(
+      client: MockClient((request) async {
+        if (request.url.path == '/api/dashboard') {
+          return http.Response(
+            jsonEncode({'total': 0, 'overdue': 0, 'byStatus': {}}),
+            200,
+          );
+        }
+        return http.Response(jsonEncode([]), 200);
+      }),
+    );
+    addTearDown(api.close);
+    await tester.pumpWidget(OrderFlowApp(api: api));
+    await tester.pumpAndSettle();
+    expect(find.text('OrderFlow'), findsOneWidget);
+    expect(find.byTooltip('Refresh dashboard'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
