@@ -1,0 +1,25 @@
+# .NET
+**/bin/
+**/obj/
+**/TestResults/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+# Flutter
+**/.dart_tool/
+**/.flutter-plugins*
+**/.packages
+**/build/
+**/.flutter/
+# Local tooling / secrets
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+*.log

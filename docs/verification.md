@@ -1,0 +1,23 @@
+# Verification log
+
+The implementation is local/private. No repository was created, no project published, and no live ERP data was accessed. Test results are for the synthetic project only.
+
+## Completed checks
+
+- Official .NET SDK 10.0.405 (runtime 10.0.16) installed locally. `dotnet test tests/OrderFlow.Tests.csproj` passed all **16 tests**, including state-transition matrix, invalid requests, SQLite persistence/re-open, concurrent updates, rollback, search/dashboard, and HTTP API responses. Dependencies were updated to current .NET 10 servicing packages; the second restore/test run reported no vulnerability warning.
+- Live Kestrel HTTP check using a disposable SQLite DB: `/api/health` returned 200; dashboard returned 12 orders and 2 overdue; CORS allowed `http://localhost:8080`; Draft filter returned two orders; order ID 4 advanced from Draft v1 to Confirmed v2; repeating the obsolete version returned 409; detail retained the two timeline entries.
+- Independent HTML preview: `node preview/smoke-test.cjs` passed initialization, search, selection, permitted transitions, cancellation restrictions, status filtering, cancellation, and reset. This tests JavaScript behavior using a lightweight DOM adapter, not full browser interaction.
+- HTML preview screenshot generated through the official Chrome for Testing headless browser at 1440 × 1200 and visually inspected. The screenshot is labeled as an HTML preview, not a Flutter web build.
+- Official Flutter stable 3.50.4 / Dart 3.14.4 SDK archive checksum matched the official archive metadata and the local SDK version was verified. Dart parser/formatter processed all four source/test files.
+
+## Flutter execution status
+
+Flutter package restore, static analysis, widget tests and production web compilation are tracked here separately to distinguish tests run from tests authored.
+
+A first `flutter pub get` attempt stalled while resolving packages and was stopped. A second standard Dart package restore with the installed Flutter SDK succeeded from official pub.dev: 31 project dependencies downloaded, including http 1.7.0. The generated `frontend/pubspec.lock` is included.
+
+Direct Dart analyzer successfully checked the final frontend code with **zero errors and zero warnings**. Exactly two informational diagnostics remain: `deprecated_member_use` for the compatibility `flutter/material.dart` imports in the app and widget test; the SDK still supports these imports. The README and CI allow informational notices without ignoring any errors or warnings.
+
+The original Dart `OrderApi` client passed a standalone real HTTP integration run with the compiled ASP.NET Core/SQLite backend and a fresh disposable database: 12 total orders, 2 drafts, order 4 detail Draft/version 1, successful transition Confirmed/version 2 and timeline, and stale-version 409. The reproducible smoke script is included in `frontend/tool/api_smoke.dart`; see the frontend README.
+
+The normal `flutter test` wrapper stalled before test execution and was stopped. A separate bounded Flutter test invocation reached a 90-second timeout (exit 124), reporting “Failed to update packages.” The subsequent build command did not run. The six Flutter tests are authored but the widget test suite, production web compilation and rendering of the compiled UI are **not yet verified**. Run the README commands in an SDK environment with working Flutter startup. The independent HTML screenshot is not a rendering of the Flutter build.
